@@ -1,0 +1,175 @@
+<html>
+
+<head>
+    <title>Adding Employee</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#008ec6">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        form {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            background-color: #f2f2f2;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .input-control {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .input-control label {
+            width: 120px;
+            margin-right: 10px;
+            font-weight: bold;
+            padding: 8px;
+        }
+
+        .field-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        input[type="text"],
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 16px;
+        }
+
+        .input-control.success input,
+        .input-control.success select {
+            border-color: #09c372;
+            background-color: #e6fff2;
+        }
+
+        .input-control.error input,
+        .input-control.error select {
+            border-color: #ff3560;
+            background-color: #ffe6e9;
+        }
+
+        .error {
+            color: #ff3560;
+            font-size: 13px;
+            margin-top: 4px;
+            min-height: 16px;
+        }
+
+        input[type="submit"],
+        input[type="button"] {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #008ec6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        input[type="submit"]:hover,
+        input[type="reset"]:hover {
+            background-color: #0064a0;
+        }
+
+        table {
+            width: 80%;
+            margin: 40px auto;
+            border-collapse: collapse;
+            border: 2px solid #ff3560;
+        }
+
+        th,
+        td {
+            border: 1px solid #ff3560;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <form id="form">
+            <h1>Adding Employee</h1>
+
+            <div class="input-control">
+                <label for="username">Name:</label>
+                <div class="field-wrapper">
+                    <input type="text" name="username" id="username" />
+                    <div class="error"></div>
+                </div>
+            </div>
+
+            <div class="input-control">
+                <label for="age">Age:</label>
+                <div class="field-wrapper">
+                    <input type="text" name="age" id="age" />
+                    <div class="error"></div>
+                </div>
+            </div>
+
+            <div class="input-control">
+                <label for="salary">Salary:</label>
+                <div class="field-wrapper">
+                    <input type="text" name="salary" id="salary" />
+                    <div class="error"></div>
+                </div>
+            </div>
+
+            <div class="input-control">
+                <label for="department">Department:</label>
+                <div class="field-wrapper">
+                    <select id="department" name="department">
+                        <option selected value="Default">Select department</option>
+                        <option value="AI">AI</option>
+                        <option value="OS">OS</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="Web">Web</option>
+                    </select>
+                    <div class="error"></div>
+                </div>
+            </div>
+            <div class="input-control">
+                <label for="orderSelect">Order:</label>
+                <div class="field-wrapper">
+                    <select id="orderSelect">
+                        <option value="sorting">Sorting</option>
+                        <option value="asc">Ascending</option>
+                        <option value="desc">Descending</option>
+                    </select>
+                </div>
+            </div>
+            <input type="submit" id="submitBtn" value="Add Employee" />
+            <input type="button" id="saveBtn" value="save employee" />
+        </form>
+
+        <br><br>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Department</th>
+                    <th>Salary</th>
+                    <th>Remove</th>
+
+                </tr>
+            </thead>
+            <tbody id="tbody">
+
+            </tbody>
+        </table>
+    </div>
+
+    <script type="module" src="crud.js"></script>
+    <script src="js/form_validation.js"></script>
+</body>
+
+</html>
